@@ -59,22 +59,38 @@
 .solucion-card h3 { font-size: 0.93rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
 .solucion-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
 
-/* ANTES / DESPUÉS */
-.antes-despues { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-.ad-col { border-radius: var(--radius); padding: 24px 26px; }
-.ad-col.antes { background: #FAFAFA; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-.ad-col.despues { background: var(--accent-lt); border: 1.5px solid #A7CFCA; box-shadow: 0 6px 24px rgba(29,111,92,.13); }
-.ad-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
-.ad-col.antes .ad-label { color: var(--muted); }
-.ad-col.despues .ad-label { color: var(--accent); }
-.ad-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.ad-list li { font-size: 0.88rem; line-height: 1.45; display: flex; gap: 9px; align-items: flex-start; }
-.ad-col.antes .ad-list li { color: #6B7280; }
-.ad-col.despues .ad-list li { color: #1F4A40; }
-.ad-bullet { flex-shrink: 0; margin-top: 3px; font-size: 0.8rem; }
-.ad-col.antes .ad-bullet { color: #D1D5DB; }
-.ad-col.despues .ad-bullet { color: var(--accent); }
-@media (max-width: 600px) { .antes-despues { grid-template-columns: 1fr; } }
+/* PROBLEMA EN TRES ETAPAS */
+.problema-etapa + .problema-etapa { margin-top: 4px; }
+.etapa-label {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-on-dark); margin-bottom: 14px;
+}
+.problema-etapa .problema-signals { margin-bottom: 28px; }
+
+/* QUÉ INCLUYE EN TRES ETAPAS */
+.incluye-etapa {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem; font-weight: 700;
+  margin: 44px 0 16px;
+}
+.incluye-etapa span {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff;
+  font-size: 0.8rem; flex-shrink: 0;
+}
+.incluye-etapa + .solucion-grid { margin-bottom: 0; }
+.incluye-etapa + .mock-sistema { margin: 0 0 14px; }
+.incluye-nota {
+  margin-top: 36px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 18px 24px;
+  font-size: 0.95rem; color: #374151; line-height: 1.6;
+}
+.incluye-nota strong { color: var(--text); }
 
 /* MOCK SISTEMA */
 .mock-sistema {
