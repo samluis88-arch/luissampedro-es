@@ -458,6 +458,10 @@ body::after {
 .wa-float svg { width: 20px; height: 20px; fill: #111827; flex-shrink: 0; }
 .wa-float-label { line-height: 1.2; }
 .wa-float-label small { display: block; font-size: 0.68rem; font-weight: 400; opacity: 0.85; }
+/* En pantallas grandes la cabecera fija ya muestra "Hablar por WhatsApp": el flotante solo en móvil */
+@media (min-width: 601px) {
+  .wa-float { display: none; }
+}
 @media (max-width: 600px) {
   .wa-float-label { display: none; }
   .wa-float { padding: 15px; border-radius: 50%; }
