@@ -54,6 +54,19 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "De una carpeta de papeles sueltos a un informe en Word",
+  "description": "Demostración con datos ficticios de una aplicación que lee los archivos de una vivienda (un escaneado, un Excel, un Word y una nota escrita a mano) y prepara un borrador de informe en Word en el que cada dato indica de qué archivo sale.",
+  "thumbnailUrl": "https://luissampedro.es/assets/video/demo-informe.jpg",
+  "contentUrl": "https://luissampedro.es/assets/video/demo-informe.mp4",
+  "uploadDate": "2026-12-24T13:00:00+01:00",
+  "duration": "PT1M5S",
+  "inLanguage": "es"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -240,6 +253,33 @@
 
   <div class="divider"></div>
 
+  <!-- 4. EJEMPLO EN VÍDEO -->
+  <section id="ejemplo">
+    <p class="sec-label">Un ejemplo hecho</p>
+    <h2 class="sec-title">Así se ve una automatización<br>hecha a medida.</h2>
+    <p class="sec-sub">Preparé esta aplicación a partir de lo que me pidió una inmobiliaria: juntar en un informe para el propietario lo que estaba repartido entre un escaneado, un Excel, un Word y unas notas escritas a mano.</p>
+
+    <div class="demo-video reveal">
+      <video controls playsinline preload="none" width="720" height="720"
+        poster="/assets/video/demo-informe.jpg"
+        aria-label="Vídeo de 65 segundos, sin sonido: la aplicación lee cuatro archivos de una vivienda y prepara un informe en Word">
+        <source src="/assets/video/demo-informe.mp4" type="video/mp4">
+        <a href="/assets/video/demo-informe.mp4">Ver el vídeo de la demostración (MP4, 3,5 MB)</a>
+      </video>
+      <div class="demo-texto">
+        <ul class="demo-puntos">
+          <li><strong>Cada dato indica de qué archivo sale.</strong> Si hay que comprobar algo, se sabe dónde mirar.</li>
+          <li><strong>Si llega un archivo nuevo, se genera otra versión.</strong> Las anteriores se conservan.</li>
+          <li><strong>Si dos archivos no coinciden, no elige ninguna cifra.</strong> Lo marca para que decida una persona.</li>
+          <li><strong>El precio no lo pone la IA.</strong> Recoge las cifras de los documentos y deja la decisión al agente.</li>
+        </ul>
+        <p class="demo-nota">Vídeo de 65 segundos, sin sonido y con datos ficticios. La misma aplicación también prepara el borrador del anuncio a partir de la ficha y las fotos del inmueble.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
   <!-- INCLUDE:como-trabajo -->
 
   <div class="divider"></div>
@@ -305,5 +345,16 @@
 </div><!-- /wrap -->
 
 <!-- INCLUDE:footer -->
+
+<script>
+  // VIDEO PLAY TRACKING (Umami; una vez por carga de página; no hace nada si Umami no está cargado)
+  document.querySelectorAll('.demo-video video').forEach(video => {
+    video.addEventListener('play', () => {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track('video_play', { video: 'demo-informe' });
+      }
+    }, { once: true });
+  });
+</script>
 </body>
 </html>
