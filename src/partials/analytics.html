@@ -1,2 +1,22 @@
+<!-- Excluir un navegador de las estadísticas: /?no-contar guarda umami.disabled; /?contar lo quita.
+     Va antes del script de Umami y limpia la URL para que el parámetro no quede registrado. -->
+<script>
+(function () {
+  try {
+    var q = location.search, m;
+    if (/[?&]no-contar(=|&|$)/.test(q)) {
+      localStorage.setItem('umami.disabled', '1');
+      m = 'Listo: las visitas desde este navegador ya no se cuentan en las estadísticas.';
+    } else if (/[?&]contar(=|&|$)/.test(q)) {
+      localStorage.removeItem('umami.disabled');
+      m = 'Listo: las visitas desde este navegador vuelven a contarse en las estadísticas.';
+    }
+    if (m) {
+      history.replaceState(null, '', location.pathname + location.hash);
+      addEventListener('DOMContentLoaded', function () { alert(m); });
+    }
+  } catch (e) {}
+})();
+</script>
 <!-- Analítica: Umami autoalojado (sin cookies). data-domains evita contar localhost y previews -->
 <script defer src="https://stats.luissampedro.es/script.js" data-website-id="284f8a00-de91-414d-b20c-c27c2b07ddb6" data-domains="luissampedro.es"></script>
